@@ -1,29 +1,106 @@
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Background glow */
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top, #3b82f6, transparent 50%),
+                radial-gradient(circle at bottom, #a855f7, transparent 50%);
+    opacity: 0.3;
+    z-index: -1;
 }
 
 .container {
-    width: 500px;
-    margin: 50px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    width: 420px;
     padding: 30px;
-    background: white;
-    border-radius: 10px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+/* Inputs grid */
+.grid {
+    display: grid;
+    gap: 12px;
 }
 
 input {
-    width: 100%;
-    padding: 10px;
-    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
 }
 
+input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+/* Button */
 button {
-    width: 100%;
-    padding: 10px;
     margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #3b82f6, #a855f7);
+    color: white;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
+button:hover {
+    transform: scale(1.03);
+}
+
+/* Result */
 h2 {
     margin-top: 20px;
+}
+
+/* Loader */
+.loader {
+    margin: 15px auto;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top: 3px solid white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
 }

@@ -1,30 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>House Price Predictor</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+<div class="bg"></div>
 
 <div class="container">
 
-    <h1>House Price Prediction</h1>
+    <div class="card">
 
-    <input id="income" type="number" placeholder="Area Income">
+        <h1>🏠 House Price Predictor</h1>
+        <p class="subtitle">Enter property details to predict price using ML model</p>
 
-    <input id="age" type="number" placeholder="House Age">
+        <div class="grid">
 
-    <input id="rooms" type="number" placeholder="Number of Rooms">
+            <input id="income" type="number" placeholder="Average Area Income">
+            <input id="age" type="number" placeholder="House Age">
+            <input id="rooms" type="number" placeholder="Number of Rooms">
+            <input id="bedrooms" type="number" placeholder="Number of Bedrooms">
+            <input id="population" type="number" placeholder="Area Population">
 
-    <input id="bedrooms" type="number" placeholder="Number of Bedrooms">
+        </div>
 
-    <input id="population" type="number" placeholder="Population">
+        <button onclick="predictPrice()" id="btn">
+            Predict Price
+        </button>
 
-    <button onclick="predictPrice()">
-        Predict Price
-    </button>
+        <div id="loader" class="loader hidden"></div>
 
-    <h2 id="result"></h2>
+        <h2 id="result"></h2>
+
+    </div>
 
 </div>
 
