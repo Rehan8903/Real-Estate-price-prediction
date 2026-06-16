@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import joblib
 import numpy as np
@@ -23,6 +24,18 @@ scaler = joblib.load(scaler_path)
 app = FastAPI(title="House Price Prediction API")
 
 # =========================
+# CORS Configuration
+# =========================
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins (development)
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# =========================
 # Input Schema (Validation)
 # =========================
 
@@ -41,6 +54,7 @@ class HouseFeatures(BaseModel):
 @app.get("/")
 def home():
     return {"message": "House Price Prediction API is running"}
+
 
 # =========================
 # Prediction Endpoint
